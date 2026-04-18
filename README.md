@@ -1,23 +1,24 @@
-# AI-First CRM for Healthcare Professionals
+# AI-First CRM for Healthcare Professionals (HCP)
 
 ## Overview
-This project is an AI-powered CRM system that allows medical representatives to log interactions with doctors using both manual input and AI-based chat.
+An AI-powered CRM that lets medical reps log doctor interactions via:
+- Manual form
+- Conversational AI (auto-fills form)
 
 ## Features
-- Log interactions manually
-- AI-powered chat to auto-fill data
-- CRUD operations
-- LLM integration (Groq API)
-- FastAPI backend
-- React frontend
+- Log / Edit / View interactions
+- AI chat → structured JSON
+- Auto-fill form from AI
+- FastAPI backend + React frontend
+- Groq LLM integration
 
 ## Tech Stack
-- Frontend: React
-- Backend: FastAPI
-- Database: SQLite
-- AI: Groq LLM (Llama 3.3)
+- Frontend: React, Axios
+- Backend: FastAPI, SQLAlchemy
+- DB: SQLite
+- AI: Groq (Llama 3.3)
 
-## How to Run
+## Run Locally
 
 ### Backend
 cd backend
@@ -28,14 +29,14 @@ cd frontend
 npm install
 npm start
 
-## API Endpoints
+## APIs
 - POST /log-interaction
 - GET /interactions
 - PUT /edit-interaction/{id}
 - POST /ai-log
 
-## AI Flow
-User Input → AI Agent → LLM → Structured Data → UI
+## Flow
+User text → FastAPI → AI (Groq) → JSON → Form → Save to DB
 
-## Author
-Your Name
+## Notes
+- `.env` is ignored (store GROQ_API_KEY locally)
